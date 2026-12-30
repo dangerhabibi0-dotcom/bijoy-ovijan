@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বিজয় অভিযান</title>
+<meta name="claude:search" content="বাংলা এন্ডলেস অভিযান গেম। একজন স্টিকম্যান যোদ্ধা তিন লেনের পথে অভিযানে চলে, লেন বদলায় আর তলোয়ার দিয়ে বর্শাধারী সেনাদের ঠেকায়।">
+<style>
+html,body{margin:0;height:100%;background:#173a40;font-family:'Noto Sans Bengali',sans-serif}
+body{display:flex;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+#w{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;max-height:177.8vw}
+canvas{width:100%;height:100%;display:block}
+button{position:absolute;bottom:3%;width:20%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:#0007;color:#fff;font-size:26px;touch-action:none;user-select:none;-webkit-user-select:none}
+#l{left:4%}#r{left:27%}#s{right:5%;width:25%;background:#b23a2e;font-size:36px}
+#go{left:25%;width:50%;aspect-ratio:auto;bottom:40%;border-radius:8px;padding:14px;background:#e8b43c;color:#173a40;font-weight:700;font-size:20px}
+#p{left:3%;top:3.5%;bottom:auto;width:12%;font-size:16px}
+.o{position:absolute;inset:0;background:#000d;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px;color:#fff;text-align:center;font-size:18px;z-index:2}
+.o[hidden]{display:none}.o button{position:static;width:auto;aspect-ratio:auto;border-radius:8px;padding:12px;font-size:18px;background:#24545c}
+.o button.y{background:#1e9e4a}.o button.n{background:#c62f2f}
+</style></head><body><div id="w">
+<canvas id="c" width="360" height="640"></canvas>
+<button id="l" aria-label="বামে">◀</button><button id="r" aria-label="ডানে">▶</button><button id="s" aria-label="তলোয়ার">🗡</button>
+<button id="p" aria-label="পস">❚❚</button><div id="pm" class="o" hidden><b>পস</b><button id="res">Resume</button><button id="rs">Restart</button><button id="lv">Leave</button></div><div id="qz" class="o" hidden></div>
+<button id="go">অভিযান শুরু</button></div>
+<script>
+const g=c.getContext('2d'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const Q=`
+বাংলাদেশের স্বাধীনতা ঘোষণা করা হয় কত সালে?|১৯৭১|১৯৫২|১৯৪৭
+ভাষা আন্দোলনের রক্তঝরা দিন কোনটি?|২১ ফেব্রুয়ারি|২৬ মার্চ|১৬ ডিসেম্বর
+বাংলাদেশের বিজয় দিবস কবে?|১৬ ডিসেম্বর|২৬ মার্চ|১৭ এপ্রিল
+পলাশীর যুদ্ধ হয় কত সালে?|১৭৫৭|১৭৬৪|১৮৫৭
+বাংলার শেষ স্বাধীন নবাব কে?|সিরাজউদ্দৌলা|মীর জাফর|আলীবর্দী খাঁ
+ঢাকাকে প্রথম বাংলার রাজধানী করেন কে?|ইসলাম খান|শায়েস্তা খান|মীর জুমলা
+মুঘল সাম্রাজ্যের প্রতিষ্ঠাতা কে?|বাবর|আকবর|হুমায়ুন
+তাজমহল নির্মাণ করেন কে?|শাহজাহান|আওরঙ্গজেব|জাহাঙ্গীর
+পানিপথের প্রথম যুদ্ধ কত সালে?|১৫২৬|১৫৫৬|১৭৬১
+মুজিবনগর সরকার শপথ নেয় কবে?|১৭ এপ্রিল ১৯৭১|২৫ মার্চ ১৯৭১|১০ জানুয়ারি ১৯৭২
+ভারত ও পাকিস্তান বিভক্ত হয় কত সালে?|১৯৪৭|১৯৪০|১৯৫০
+বঙ্গভঙ্গ হয় কত সালে?|১৯০৫|১৯১১|১৯২১
+বঙ্গভঙ্গ রদ হয় কত সালে?|১৯১১|১৯০৯|১৯১৯
+বাঁশের কেল্লা তৈরি করেন কে?|তিতুমীর|হাজী শরীয়তুল্লাহ|ফকির মজনু শাহ
+ফরায়েজি আন্দোলনের প্রবর্তক কে?|হাজী শরীয়তুল্লাহ|তিতুমীর|মীর নিসার আলী
+প্রথম বিশ্বযুদ্ধ শুরু হয় কত সালে?|১৯১৪|১৯১৮|১৯৩৯
+দ্বিতীয় বিশ্বযুদ্ধ শেষ হয় কত সালে?|১৯৪৫|১৯৪৪|১৯৪৭
+ফরাসি বিপ্লব শুরু হয় কত সালে?|১৭৮৯|১৬৮৮|১৮১৫
+কনস্ট্যান্টিনোপল বিজয় হয় কত সালে?|১৪৫৩|১৪৯২|১২৫৮
+বাংলায় মুসলিম শাসনের সূচনা করেন কে?|বখতিয়ার খলজি|মুহাম্মদ ঘুরি|ইলিয়াস শাহ
+পানির রাসায়নিক সংকেত কী?|H₂O|CO₂|O₂
+সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?|বুধ|শুক্র|মঙ্গল
+সবচেয়ে বড় গ্রহ কোনটি?|বৃহস্পতি|শনি|নেপচুন
+লাল গ্রহ কোনটি?|মঙ্গল|শুক্র|বুধ
+উদ্ভিদ খাদ্য তৈরিতে কোন গ্যাস নেয়?|কার্বন ডাইঅক্সাইড|অক্সিজেন|নাইট্রোজেন
+বাতাসে সবচেয়ে বেশি কোন গ্যাস?|নাইট্রোজেন|অক্সিজেন|আর্গন
+মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?|ত্বক|যকৃত|ফুসফুস
+রক্ত পাম্প করে কোন অঙ্গ?|হৃৎপিণ্ড|বৃক্ক|যকৃত
+পূর্ণবয়স্ক মানুষের হাড় কয়টি?|২০৬|৩০০|১৮০
+সূর্যের আলো থেকে কোন ভিটামিন পাওয়া যায়?|ভিটামিন ডি|ভিটামিন সি|ভিটামিন কে
+ভিটামিন সি-র অভাবে কোন রোগ হয়?|স্কার্ভি|রিকেট|রাতকানা
+বলের SI একক কী?|নিউটন|জুল|ওয়াট
+বিদ্যুৎ প্রবাহের একক কী?|অ্যাম্পিয়ার|ভোল্ট|ওহম
+সাধারণ চাপে পানি কত ডিগ্রি সেলসিয়াসে ফোটে?|১০০|৯০|১২০
+সোনার রাসায়নিক প্রতীক কী?|Au|Ag|Fe
+মহাকর্ষ সূত্র দেন কে?|নিউটন|আইনস্টাইন|গ্যালিলিও
+কোষের শক্তিঘর কোনটি?|মাইটোকন্ড্রিয়া|নিউক্লিয়াস|রাইবোজোম
+পেনিসিলিন আবিষ্কার করেন কে?|আলেকজান্ডার ফ্লেমিং|লুই পাস্তুর|এডওয়ার্ড জেনার
+শব্দ কোন মাধ্যমে চলতে পারে না?|শূন্যস্থান|পানি|লোহা
+হীরা কোন মৌল দিয়ে তৈরি?|কার্বন|সিলিকন|সালফার
+বাংলাদেশের জাতীয় ফুল কোনটি?|শাপলা|গোলাপ|পদ্ম
+বাংলাদেশের জাতীয় পাখি কোনটি?|দোয়েল|ময়না|কোকিল
+বাংলাদেশের জাতীয় ফল কোনটি?|কাঁঠাল|আম|লিচু
+বাংলাদেশের জাতীয় মাছ কোনটি?|ইলিশ|রুই|কাতলা
+বাংলাদেশের জাতীয় পশু কোনটি?|রয়েল বেঙ্গল টাইগার|হাতি|হরিণ
+বাংলাদেশের মুদ্রার নাম কী?|টাকা|রুপি|রিংগিত
+পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?|প্রশান্ত|আটলান্টিক|ভারত
+সবচেয়ে বড় মহাদেশ কোনটি?|এশিয়া|আফ্রিকা|ইউরোপ
+সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?|এভারেস্ট|কেটু|কাঞ্চনজঙ্ঘা
+জাপানের রাজধানী কী?|টোকিও|কিয়োটো|ওসাকা
+তুরস্কের রাজধানী কী?|আঙ্কারা|ইস্তাম্বুল|ইজমির
+অস্ট্রেলিয়ার রাজধানী কী?|ক্যানবেরা|সিডনি|মেলবোর্ন
+জাতিসংঘের সদর দপ্তর কোথায়?|নিউ ইয়র্ক|জেনেভা|লন্ডন
+বিশ্বের বৃহত্তম ম্যানগ্রোভ বন কোনটি?|সুন্দরবন|আমাজন|বোর্নিও
+কক্সবাজার কিসের জন্য বিখ্যাত?|সমুদ্র সৈকত|চা বাগান|পাহাড়পুর বিহার
+চায়ের রাজধানী বলা হয় কাকে?|শ্রীমঙ্গল|বান্দরবান|দিনাজপুর
+পদ্মা সেতু চালু হয় কত সালে?|২০২২|২০২০|২০১৮
+ফুটবলে এক দলে মাঠে কতজন খেলে?|১১|৯|১৫
+অধিবর্ষে কত দিন?|৩৬৬|৩৬৫|৩৬৪
+সূর্য কোন দিকে ওঠে?|পূর্ব|পশ্চিম|উত্তর
+মিশরের বিখ্যাত নদী কোনটি?|নীল|আমাজন|দানিউব
+বাংলা বর্ণমালায় মোট বর্ণ কয়টি?|৫০|৪৯|৫২
+বাংলা স্বরবর্ণ কয়টি?|১১|৯|১৩
+বাংলা ব্যঞ্জনবর্ণ কয়টি?|৩৯|৩৬|৪১
+নাম বোঝায় কোন পদ?|বিশেষ্য|সর্বনাম|ক্রিয়া
+দোষ বা গুণ বোঝায় কোন পদ?|বিশেষণ|অব্যয়|ক্রিয়া
+বিশেষ্যের বদলে বসে কোন পদ?|সর্বনাম|বিশেষণ|অব্যয়
+‘বিদ্যালয়’ এর সন্ধি বিচ্ছেদ কী?|বিদ্যা + আলয়|বিদ্য + আলয়|বিদ্যা + লয়
+‘সূর্য’ এর সমার্থক শব্দ কোনটি?|রবি|শশী|সলিল
+‘পানি’ এর সমার্থক শব্দ কোনটি?|সলিল|অনল|অনিল
+‘আগুন’ এর সমার্থক শব্দ কোনটি?|অনল|অনিল|অম্বু
+‘উন্নতি’ এর বিপরীত শব্দ কী?|অবনতি|প্রগতি|উত্থান
+‘কৃতজ্ঞ’ এর বিপরীত শব্দ কী?|কৃতঘ্ন|কৃপণ|অজ্ঞ
+‘অমাবস্যার চাঁদ’ অর্থ কী?|দুর্লভ বস্তু|অন্ধকার রাত|সুন্দর মুখ
+‘গোবরে পদ্মফুল’ অর্থ কী?|নীচু ঘরে গুণী সন্তান|নোংরা পুকুর|অকেজো লোক
+বাংলাদেশের জাতীয় কবি কে?|কাজী নজরুল ইসলাম|রবীন্দ্রনাথ ঠাকুর|জসীমউদ্দীন
+‘আমার সোনার বাংলা’ কে লিখেছেন?|রবীন্দ্রনাথ ঠাকুর|কাজী নজরুল ইসলাম|দ্বিজেন্দ্রলাল রায়
+‘পল্লীকবি’ কাকে বলা হয়?|জসীমউদ্দীন|জীবনানন্দ দাশ|ফররুখ আহমদ
+‘বিষাদ সিন্ধু’র লেখক কে?|মীর মশাররফ হোসেন|বঙ্কিমচন্দ্র|শরৎচন্দ্র
+‘তিনি ভাত খান।’ এখানে ক্রিয়া কোনটি?|খান|ভাত|তিনি
+Past tense of “go”?|went|gone|goed
+Past participle of “eat”?|eaten|ate|eating
+Plural of “child”?|children|childs|childrens
+Plural of “mouse” (animal)?|mice|mouses|mouse
+Opposite of “ancient”?|modern|old|antique
+Synonym of “happy”?|glad|angry|weary
+“He ___ to school every day.”|goes|go|going
+“They ___ playing now.”|are|is|am
+“I have lived here ___ 2020.”|since|for|from
+“She is ___ honest girl.”|an|a|no article
+“___ sun rises in the east.”|The|A|An
+Which word is a noun?|freedom|quickly|beautiful
+Which word is an adverb?|slowly|slow|slowness
+Which word is an adjective?|brave|bravery|bravely
+Comparative of “good”?|better|gooder|best
+Superlative of “bad”?|worst|baddest|worse
+Correct spelling?|necessary|neccessary|necesary
+“He is good ___ math.”|at|in to|on
+Passive: “He wrote a letter.”|A letter was written by him.|A letter is written by him.|A letter has wrote by him.
+“If it rains, we ___ at home.”|will stay|stayed|would stayed
+`;
+let state='menu',lane=1,x=1,score=0,best=0,foes=[],hp=3,ride=0,horse=null,nextH=9,hoof=0,hurt=0,deck=[],swing=0,cool=0,next=1,run=0;
+try{best=+localStorage.getItem('kalu')||0}catch(e){}
+// d: 0 = দিগন্ত, 1 = যোদ্ধার জায়গা
+const Y=d=>150+340*d*d, X=(l,d)=>180+(l-1)*(20+85*d*d), S=d=>.2+.8*d*d;
+function start(){state='play';lane=x=1;score=0;foes=[];swing=cool=run=ride=hurt=0;hp=3;horse=null;nextH=9;next=1;pm.hidden=qz.hidden=true;go.style.display='none'}
+function move(n){if(state=='play')lane=Math.max(0,Math.min(2,lane+n))}
+function hit(){if(state=='play'&&cool<=0){swing=.22;cool=.35}}
+function over(){state='over';if(score>best){best=score;try{localStorage.setItem('kalu',best)}catch(e){}}go.textContent='আবার অভিযান';quiz()}
+const tap=(b,f)=>{b.onpointerdown=f;b.onclick=e=>{if(e.detail==0)f()}};
+tap(l,()=>move(-1));tap(r,()=>move(1));tap(s,hit);
+p.onclick=()=>{if(state=='play'){state='pause';pm.hidden=false}p.blur()};
+res.onclick=()=>{state='play';pm.hidden=true};rs.onclick=start;
+lv.onclick=()=>{state='menu';pm.hidden=true;foes=[];horse=null;ride=score=0;hp=3;go.textContent='অভিযান শুরু';go.style.display=''};
+document.onvisibilitychange=()=>{if(document.hidden)p.onclick()};
+let ac;
+function audio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+function tone(type,f0,f1,dur,vol,delay=0,filt,vib){if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ if(vib){const m=ac.createOscillator(),d=ac.createGain();m.frequency.value=13;d.gain.value=vib;m.connect(d).connect(o.frequency);m.start(t);m.stop(t+dur)}
+ v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(vol,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+dur);
+ let n=o;if(filt){const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=filt;b.Q.value=3;o.connect(b);n=b}n.connect(v).connect(ac.destination);o.start(t);o.stop(t+dur)}
+function noise(delay,dur,freq,vol){if(!ac)return;const b=ac.createBuffer(1,ac.sampleRate*dur,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);
+ const src=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();src.buffer=b;f.type='bandpass';f.frequency.value=freq;v.gain.value=vol;src.connect(f).connect(v).connect(ac.destination);src.start(ac.currentTime+delay)}
+const clang=()=>{[2100,3150,4700].forEach(f=>tone('triangle',f,f*.97,.35,.12));noise(0,.08,5000,.4)};
+const neigh=()=>{tone('sawtooth',1100,350,1.1,.2,0,1400,120)};
+const clap=()=>{for(let i=0;i<45;i++)noise(Math.random()*1.6,.04,1200+Math.random()*900,.5)};
+function quiz(){
+ if(!deck.length)deck=Q.trim().split('\n').sort(()=>Math.random()-.5);
+ const [q,a,...w]=deck.pop().split('|');qz.innerHTML='';qz.hidden=false;
+ const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;qz.append(e);return e};
+ el('b','যোদ্ধা আউট! পয়েন্ট: '+bn(score));el('div',q);let done=false;
+ const bs=[a,...w].sort(()=>Math.random()-.5).map(o=>{const b=el('button',o);b.onclick=()=>{if(done)return;done=true;
+  bs.find(z=>z.textContent==a).className='y';if(o==a)clap();else b.className='n';
+  el('button','আবার অভিযান').onclick=start};return b})}go.onclick=()=>{audio();start();go.blur()};
+onkeydown=e=>{if(e.key.startsWith('Arrow')||e.key==' ')e.preventDefault();if(e.repeat)return;if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key==' ')hit()};
+function update(dt){
+ if(state!='play')return;
+ const speed=Math.min(.85,.4+run*.004);
+ run+=dt;hurt-=dt;
+ if(ride>0){ride-=dt;hoof-=dt;if(hoof<=0){hoof=.28;noise(0,.07,300,.35);noise(.09,.07,250,.25)}}
+ else if(!horse&&(nextH-=dt)<=0)horse={l:Math.random()*3|0,d:0};
+ if(horse){horse.d+=speed*dt;if(horse.l==lane&&Math.abs(horse.d-1)<.08){horse=null;ride=10;nextH=12;hoof=0;neigh()}else if(horse.d>1.3){horse=null;nextH=8}}
+ 
+ swing-=dt;cool-=dt;next-=dt;x+=(lane-x)*Math.min(1,dt*14);
+ if(next<=0){foes.push({l:Math.random()*3|0,d:0,fall:0});next=Math.max(.8,1.9-run*.012)}
+ for(const f of foes){
+  if(f.fall){f.fall+=dt;f.d+=speed*dt*.5;continue}
+  const was=f.d;f.d+=speed*dt;
+  if(f.l==lane){
+   if(swing>0&&f.d>.72&&f.d<1.02){f.fall=.01;score+=ride>0?5:1;clang();continue}
+   if(was<.95&&f.d>=.95||Math.abs(f.d-1)<.04){f.fall=.01;hp--;hurt=.4;noise(0,.2,200,.8);if(!hp){over();return}}
+  }
+ }
+ foes=foes.filter(f=>f.d<1.3&&f.fall<.5);
+}
+function line(a,b,c2,d,w,col){g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(a,b);g.lineTo(c2,d);g.stroke()}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function poly(col,p){g.fillStyle=col;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.fill()}
+// পায়ের অবস্থান (0,0) ধরে স্টিকম্যান
+function man(px,py,sc,col,phase,draw){
+ g.save();g.translate(px,py);g.scale(sc,sc);const k=Math.sin(phase)*14;
+ line(0,-45,-12+k*.4,-Math.max(0,k),7,col);line(0,-45,12-k*.4,-Math.max(0,-k),7,col);
+ line(0,-45,0,-90,8,col);dot(0,-108,17,col);draw();g.restore()}
+function steed(px,py,sc){g.save();g.translate(px,py);g.scale(sc,sc);const k=Math.sin(run*16)*9,c2='#7a4a24';
+ for(const [a,m] of [[-22,k],[-9,-k],[9,-k],[22,k]])line(a,-40,a,-Math.max(0,m),8,c2);
+ g.fillStyle=c2;g.beginPath();g.ellipse(0,-48,32,24,0,0,7);g.fill();g.fillStyle='#b23a2e';g.fillRect(-28,-62,56,12);
+ line(12,-60,30,-88,16,c2);line(30,-88,44,-78,13,c2);line(28,-96,30,-106,4,c2);line(-28,-55,-42,-22,8,'#2b1a0e');g.restore()}
+function draw(){
+ g.fillStyle='#8cc3d6';g.fillRect(0,0,360,150);dot(290,70,24,'#ffe08a');
+ poly('#6d8793',[[0,150],[60,75],[130,150]]);poly('#587682',[[90,150],[180,60],[280,150]]);poly('#6d8793',[[230,150],[320,95],[360,150]]);
+ g.fillStyle='#5f8f3e';g.fillRect(0,150,360,490);
+ poly('#b99a62',[[150,150],[210,150],[405,640],[-45,640]]);
+ for(let i=0;i<24;i++){const d=(i/24+run*.4)%1,sc=S(d),y=Y(d),side=i%2?1:-1,px=180+side*(40+170*d*d);
+  if(i%6<2){poly('#efe3c4',[[px-28*sc,y],[px,y-45*sc],[px+28*sc,y]]);line(px,y-45*sc,px,y-62*sc,2,'#5b3a1e')}else dot(px,y-6*sc,10*sc,i%3?'#3f6b2c':'#8d877a');
+  dot(180+((i*47)%100-50)*(.2+1.7*d*d),y,4*sc,'#9a7d4a')}
+ const kalu=()=>{const px=X(x,1),a=swing>0,on=ride>0;
+  g.globalAlpha=hurt>0?.45:1;
+  if(on)steed(px,Y(1),1);
+  man(px,Y(1)-(on?45:0),1,'#3b2a1e',on?0:run*14,()=>{
+   line(0,-80,-28,-65,7,'#6e1423');line(0,-80,26,a?-100:-60,7,'#6e1423');
+   // জামা (আংরাখা), বর্ম, কোমরবন্ধ ও পাগড়ি-শিরস্ত্রাণ
+   poly('#6e1423',[[-15,-90],[15,-90],[24,-28],[-24,-28]]);
+   g.fillStyle='#aab4bc';g.fillRect(-14,-88,28,34);for(let i=-84;i<-56;i+=7)line(-13,i,13,i,1,'#5d676f');
+   g.fillStyle='#b23a2e';g.fillRect(-18,-54,36,8);dot(-16,-87,7,'#111111');dot(16,-87,7,'#111111');
+   poly('#7d868e',[[-24,-112],[24,-112],[28,-86],[-28,-86]]);g.fillStyle='#8f989f';g.beginPath();g.arc(0,-112,26,Math.PI,0);g.fill();poly('#aab3ba',[[-9,-135],[0,-164],[9,-135]]);line(0,-164,0,-174,3,'#aab3ba');line(-26,-112,26,-112,6,'#4d555c');line(0,-136,0,-114,4,'#5d666d');line(-15,-127,-8,-133,3,'#dfe5ea');for(const i of[-18,-6,6,18])dot(i,-112,2,'#dfe5ea');
+   if(on){line(-30,-40,-30,-185,4,'#6b4423');poly('#fff',[[-30,-185],[-90,-182],[-68,-168],[-90,-154],[-30,-152]])}
+   else{dot(-32,-65,23,'#4d555c');dot(-32,-65,19,'#8f989f');dot(-32,-65,7,'#aab3ba');for(let i=0;i<6;i++)dot(-32+14*Math.cos(i*1.047),-65+14*Math.sin(i*1.047),2,'#dfe5ea')}
+   line(26,a?-100:-60,a?-10:42,a?-160:-112,6,'#eef3f6');line(18,a?-102:-66,36,a?-92:-62,5,'#111111')});
+  g.globalAlpha=1};
+ if(horse)steed(X(horse.l,horse.d),Y(horse.d),S(horse.d)*.8);
+ let drawn=false;
+ for(const f of[...foes].sort((a,b)=>a.d-b.d)){
+  if(f.d>1&&!drawn){kalu();drawn=true}
+  const px=X(f.l,f.d),sc=S(f.d);
+  g.save();g.globalAlpha=f.fall?Math.max(0,1-f.fall*2):1;g.translate(px,Y(f.d));g.rotate(f.fall*3);
+  man(0,0,sc,'#c98f65',run*10,()=>{poly('#3f8f4a',[[-10,-90],[10,-90],[15,-40],[-15,-40]]);line(0,-80,20,-70,6,'#c98f65');line(20,-5,20,-140,5,'#6b4423');poly('#dfe6ea',[[13,-138],[20,-165],[27,-138]]);
+   g.fillStyle='#777';g.fillRect(-18,-128,36,12)});
+  g.restore()}
+ if(!drawn)kalu();
+ g.fillStyle='#4a1512';g.fillRect(8,6,344,12);g.fillStyle='#e0342b';g.fillRect(8,6,344*hp/3,12);
+ g.textAlign='center';g.font='700 22px sans-serif';g.fillStyle='#10292e';
+ g.fillText('পয়েন্ট: '+bn(score),130,45);g.fillText('সেরা: '+bn(best),260,45);
+ if(ride>0)g.fillText('অশ্বারোহী ×৫ : '+bn(Math.ceil(ride)),180,125);
+ if(state=='menu'){g.fillStyle='#000b';g.fillRect(0,180,360,150);g.fillStyle='#e8b43c';g.font='700 34px sans-serif';g.fillText('বিজয় অভিযান',180,240);g.fillStyle='#fff';g.font='18px sans-serif';g.fillText('সেনা কাছে এলে তলোয়ার চালাও',180,290)}
+}
+let last=0;requestAnimationFrame(function loop(t){const dt=Math.min(.03,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)});
+</script></body></html>
